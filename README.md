@@ -3,6 +3,7 @@
 ## Slide
 
 - [slides.md](./slides.md)
+- [github pages](https://akifumisato.github.io/slide-of-nextjs-components-tips-lt-2025/1)
 
 ## Event
 
