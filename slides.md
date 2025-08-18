@@ -52,3 +52,46 @@ AI Agent時代における、Next.jsの開発のあり方について
 - 今日話さないこと
   - 『Next.jsの考え方』にある内容
   - Next.jsの最新動向
+
+---
+
+# Composableな設計
+
+Reactの設計において最も基礎的で最も重要
+
+- レイヤー設計ではなくツリー構造を意識する
+- 利用者から見て1つ1つのコンポーネントが大きすぎないこと
+
+```tsx
+// ✅: 1つ1つのコンポーネントの責務が予想しやすい、ページ構造と対応してる
+<>
+  <Header>
+    <UserMenu />
+  </Header>
+  <ContentsLayout>
+    <Posts />
+    <RecommendPosts />
+  </ContentsLayout>
+  <Footer />
+</>
+
+// 🤔: 隠蔽度が高すぎてそれぞれ実装を見ないと詳細がわからない
+<>
+  <Header /> {/* 動的な要素は含まれてることがわからない */}
+  <PostsContent /> {/* 何が含まれてるかわからない */}
+  <Footer />
+</>
+```
+
+---
+
+# 3層構造を意識する
+
+RSCは3層のレイヤー構造を持ってる
+
+- ServerとClientはモジュールが分かれてる
+- 境界を超えて利用しうる時に`"use client"`/`"use server"`
+
+<br>
+
+<img src="/rsc-layer.png" alt="RSC Layer" class="h-70">
