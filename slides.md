@@ -112,7 +112,7 @@ export async function PostContainer({ postId }: { postId: string }) {
   // 最小限のデータ
   const post = await getPost(postId);
 
-  // れを参照するUI
+  // データを参照するUI（Container/Presentationalパターン準拠の例）
   return <PostPresentation post={post}>...</PostPresentation>;
 }
 ```
