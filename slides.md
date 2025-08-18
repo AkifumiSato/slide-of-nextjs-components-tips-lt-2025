@@ -59,11 +59,12 @@ AI Agent時代における、Next.jsの開発のあり方について
 
 Reactの設計において最も基礎的で最も重要
 
-- レイヤー設計ではなくツリー構造を意識する
+- Flatな設計よりTree構造を意識する
 - 利用者から見て1つ1つのコンポーネントが大きすぎないこと
 
 ```tsx
-// ✅: 1つ1つのコンポーネントの責務が予想しやすい、ページ構造と対応してる
+// Tree構造
+// ✅: 1つ1つのコンポーネントの責務が予想しやすく、ページ構造と対応してる
 <>
   <Header>
     <UserMenu />
@@ -72,14 +73,13 @@ Reactの設計において最も基礎的で最も重要
     <Posts />
     <RecommendPosts />
   </ContentsLayout>
-  <Footer />
 </>
 
+// Flat構造
 // 🤔: 隠蔽度が高すぎてそれぞれ実装を見ないと詳細がわからない
 <>
-  <Header /> {/* 動的な要素は含まれてることがわからない */}
+  <UserHeader /> {/* 動的な要素は含まれてることがわからない */}
   <PostsContent /> {/* 何が含まれてるかわからない */}
-  <Footer />
 </>
 ```
 
@@ -95,3 +95,55 @@ RSCは3層のレイヤー構造を持ってる
 <br>
 
 <img src="/rsc-layer.png" alt="RSC Layer" class="h-70">
+
+---
+
+# データとUIが凝集されたコンポーネント
+
+独立したコンポーネントを組み合わせてTree構造を作る
+
+- 最小限のデータとそれを参照するUIをまとめてコンポーネントにする
+  - [Container/Presentationalパターン](https://zenn.dev/akfm/books/nextjs-basic-principle/viewer/part_2_container_presentational_pattern)で言うContainer
+  - 大き過ぎると読みづらい、小さ過ぎると組み合わせづらい
+
+```tsx
+// ページではなく、末端の小さなコンポーネントにデータフェッチを隠蔽する
+export async function PostContainer({ postId }: { postId: string }) {
+  // 最小限のデータ
+  const post = await getPost(postId);
+
+  // れを参照するUI
+  return <PostPresentation post={post}>...</PostPresentation>;
+}
+```
+
+---
+
+# 「状態」を疑う
+
+本当にそれは状態なのか？
+
+- 安易な`useEffect()`同様、安易な`useState()`もコンポーネントを複雑にする
+- 「ライブラリを入れすぎないこと」「しかし必要なライブラリは入れてその思想に乗っかること」が良いバランス
+  - form: react-hook-formなど
+  - UIロジック: shadcn/uiやRadixなど
+- 状態が多くなってきたらコンポーネントを分割する
+  - 個人的にはhooksが10個に近づいてくると辛い
+
+---
+
+# Storybook駆動開発
+
+Storybookは今やテスティングツール
+
+- 小さなコンポーネントをいくつも作りStorybookで確認する
+  - `play`関数でインタラクションやUI構造をテストする
+- Next.jsではそれらを組み合わせることに集中する
+- StorybookのRSC対応はコストが高すぎる
+  - 実態は単なるAsync Client Componentsとして実行してるだけ（「対応」とは...？）
+
+---
+layout: section
+---
+
+# End
