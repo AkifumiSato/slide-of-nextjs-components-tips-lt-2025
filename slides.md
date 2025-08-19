@@ -85,16 +85,16 @@ Reactの設計において最も基礎的で最も重要
 
 ---
 
-# 3層構造を意識する
+# Server/Client2つの世界を意識する
 
-RSCは3層のレイヤー構造を持ってる
+Dan先生の表現を借りると、RSCには[_2つの世界、2つのドア_](https://overreacted.io/what-does-use-client-do/#two-worlds-two-doors)がある
 
-- ServerとClientはモジュールが分かれてる
-- 境界を超えて利用しうる時に`"use client"`/`"use server"`
+- ServerとClientはバンドルが分かれてる
+- バンドルの境界を超える入り口を担うのが`"use client"`/`"use server"`
 
-<br>
-
-<img src="/rsc-layer.png" alt="RSC Layer" class="h-70">
+<div class="flex justify-center pt-5">
+  <img src="/rsc-layer.png" alt="RSC Layer" class="h-70">
+</div>
 
 ---
 
